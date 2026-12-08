@@ -28,7 +28,7 @@ export const listings: Listing[] = [
     price: 3500,
     category: "Books",
     condition: "LIKE_NEW",
-    featured: true,
+    featured: false,
   },
   {
     id: "3",

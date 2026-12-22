@@ -1,6 +1,7 @@
 import { ListingBrowser } from "@/components/listing-browser";
 import { MyProfile } from "@/components/my-profile";
 import { listings } from "@/lib/mock-data";
+import { NewsletterForm } from "@/components/newsletter-form";
 import { StudyTip } from "@/components/study-tip";
 
 export default function HomePage() {
@@ -19,6 +20,11 @@ export default function HomePage() {
           bio="Buying and Selling Tech."
         />
       </div>
+
+      <footer className="mt-8 border-t pt-6">
+        <p className="mb-2 font-semibold">Get weekly deals</p>
+        <NewsletterForm />
+      </footer>
     </main>
   );
 }

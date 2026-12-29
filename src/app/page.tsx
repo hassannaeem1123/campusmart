@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { ListingGrid } from "@/components/listing-card";
-import { listings } from "@/lib/mock-data";
+import { categories, listings } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 
 export default function HomePage() {
@@ -21,14 +21,33 @@ export default function HomePage() {
         <div className="mt-8 flex justify-center gap-3">
           <Link
             href="/listings"
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "bg-white text-indigo-700 hover:bg-indigo-50"
-            )}
+            className={cn(buttonVariants({ size: "lg" }), "bg-white text-indigo-700 hover:bg-indigo-50")}
           >
             Browse listings
           </Link>
+          <Link
+            href="/listings/new"
+            className={cn(buttonVariants({ size: "lg" }), "bg-indigo-900 text-white hover:bg-indigo-950")}
+          >
+            Sell an item
+          </Link>
         </div>
+      </section>
+
+      <section>
+        <h2 className="mb-4 text-2xl font-bold">Categories</h2>
+        <ul className="flex flex-wrap gap-2">
+          {categories.map((c) => (
+            <li key={c.id}>
+              <Link
+                href={`/categories/${c.slug}`}
+                className="block rounded-full border border-border px-4 py-1.5 text-sm hover:bg-muted"
+              >
+                {c.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section>

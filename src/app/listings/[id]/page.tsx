@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
+import { Breadcrumb } from "@/components/breadcrumb";
 import { getListing, listings } from "@/lib/mock-data";
 import { CONDITION_LABELS, formatPrice } from "@/lib/utils";
 
@@ -21,6 +22,14 @@ export default async function ListingPage({ params }: PageProps<"/listings/[id]"
   if (!listing) notFound();
 
   return (
+    <div className="space-y-6">
+    <Breadcrumb
+      items={[
+        { label: "Home", href: "/" },
+        { label: listing.category.name, href: `/categories/${listing.category.slug}` },
+        { label: listing.title },
+      ]}
+    />
     <article className="grid gap-8 md:grid-cols-2">
       <div className="flex aspect-square items-center justify-center rounded-xl bg-muted text-7xl" aria-hidden>
         📦
@@ -38,5 +47,6 @@ export default async function ListingPage({ params }: PageProps<"/listings/[id]"
         </Link>
       </div>
     </article>
+    </div>
   );
 }

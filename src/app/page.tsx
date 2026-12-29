@@ -1,30 +1,40 @@
-import { ListingBrowser } from "@/components/listing-browser";
-import { MyProfile } from "@/components/my-profile";
+import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
+import { ListingGrid } from "@/components/listing-card";
 import { listings } from "@/lib/mock-data";
-import { NewsletterForm } from "@/components/newsletter-form";
-import { StudyTip } from "@/components/study-tip";
+import { cn } from "@/lib/utils";
 
 export default function HomePage() {
+  const featured = [...listings]
+    .sort((a, b) => Number(b.featured) - Number(a.featured))
+    .slice(0, 4);
+
   return (
-    <main className="mx-auto max-w-5xl p-6">
-      <h1 className="mb-6 text-3xl font-bold">CampusMart</h1>
-      <h2 className="text-xl font-bold mb-4">Dashboard</h2>
-      <StudyTip />
-      <ListingBrowser listings={listings} />
+    <div className="space-y-12">
+      <section className="rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 px-6 py-16 text-center text-white">
+        <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
+          Buy &amp; sell on campus
+        </h1>
+        <p className="mx-auto mt-4 max-w-xl text-indigo-100">
+          Textbooks, calculators, furniture and more — from students, for students.
+        </p>
+        <div className="mt-8 flex justify-center gap-3">
+          <Link
+            href="/listings"
+            className={cn(
+              buttonVariants({ size: "lg" }),
+              "bg-white text-indigo-700 hover:bg-indigo-50"
+            )}
+          >
+            Browse listings
+          </Link>
+        </div>
+      </section>
 
-      <div className="mt-8">
-        <MyProfile
-          name="Muhammad Hassan"
-          department="Computer Science"
-          email="f2023266441@umt.edu.pk"
-          bio="Buying and Selling Tech."
-        />
-      </div>
-
-      <footer className="mt-8 border-t pt-6">
-        <p className="mb-2 font-semibold">Get weekly deals</p>
-        <NewsletterForm />
-      </footer>
-    </main>
+      <section>
+        <h2 className="mb-4 text-2xl font-bold">Featured &amp; latest</h2>
+        <ListingGrid listings={featured} />
+      </section>
+    </div>
   );
 }

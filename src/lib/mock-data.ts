@@ -1,68 +1,91 @@
 export type Condition = "NEW" | "LIKE_NEW" | "GOOD" | "FAIR";
+export type Category = { id: string; name: string; slug: string };
 export type Listing = {
   id: string;
   title: string;
+  description: string;
   price: number;
-  category: string;
   condition: Condition;
+  imageUrl: string | null;
   featured: boolean;
+  createdAt: Date;
+  category: Category;
 };
-export const CONDITION_LABELS: Record<Condition, string> = {
-  NEW: "New",
-  LIKE_NEW: "Like new",
-  GOOD: "Good",
-  FAIR: "Fair",
-};
+export const categories: Category[] = [
+  { id: "c1", name: "Books", slug: "books" },
+  { id: "c2", name: "Electronics", slug: "electronics" },
+  { id: "c3", name: "Furniture", slug: "furniture" },
+  { id: "c4", name: "Stationery", slug: "stationery" },
+];
+const [books, electronics, furniture, stationery] = categories;
 export const listings: Listing[] = [
   {
     id: "1",
     title: "Casio fx-991EX Calculator",
+    description: "Works perfectly, comes with its cover.",
     price: 4500,
-    category: "Electronics",
     condition: "GOOD",
+    imageUrl: null,
     featured: false,
+    createdAt: new Date("2026-10-01"),
+    category: electronics,
   },
   {
     id: "2",
     title: "Introduction to Algorithms (CLRS)",
+    description: "3rd edition, minimal highlighting.",
     price: 3500,
-    category: "Books",
     condition: "LIKE_NEW",
-    featured: false,
+    imageUrl: null,
+    featured: true,
+    createdAt: new Date("2026-10-02"),
+    category: books,
   },
   {
     id: "3",
     title: "Logitech Wireless Mouse",
+    description: "Used for one semester.",
     price: 1800,
-    category: "Electronics",
     condition: "GOOD",
+    imageUrl: null,
     featured: false,
+    createdAt: new Date("2026-10-03"),
+    category: electronics,
   },
   {
     id: "4",
     title: "Discrete Mathematics by Rosen",
+    description: "7th edition, some notes in pencil.",
     price: 2200,
-    category: "Books",
     condition: "FAIR",
+    imageUrl: null,
     featured: false,
+    createdAt: new Date("2026-10-03"),
+    category: books,
   },
   {
     id: "5",
     title: "Study Table with Drawer",
+    description: "Solid wood, pick up from Johar Town.",
     price: 6000,
-    category: "Furniture",
     condition: "GOOD",
+    imageUrl: null,
     featured: false,
+    createdAt: new Date("2026-10-04"),
+    category: furniture,
   },
   {
     id: "6",
     title: "Geometry Box Set",
+    description: "Complete set with compass and protractor.",
     price: 600,
-    category: "Stationery",
     condition: "LIKE_NEW",
+    imageUrl: null,
     featured: false,
+    createdAt: new Date("2026-10-05"),
+    category: stationery,
   },
 ];
-export function formatPrice(amount: number) {
-  return `Rs ${amount.toLocaleString("en-PK")}`;
+export function getListing(id: string) {
+  return listings.find((l) => l.id === id);
 }

@@ -14,10 +14,10 @@ export function ListingBrowser({ listings }: { listings: Listing[] }) {
   const [category, setCategory] = useLocalStorage("campusmart:category", "All");
 
   // Derived data: calculated during render, not stored in state
-  const categories = ["All", ...new Set(listings.map((l) => l.category))];
+  const categories = ["All", ...new Set(listings.map((l) => l.category.name))];
   const filtered = listings.filter(
     (l) =>
-      (category === "All" || l.category === category) &&
+      (category === "All" || l.category.name === category) &&
       l.title.toLowerCase().includes(debouncedQuery.toLowerCase()),
   );
 

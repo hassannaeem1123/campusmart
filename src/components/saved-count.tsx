@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useSavedItems } from "@/components/saved-items-provider";
-import { formatPrice } from "@/lib/mock-data";
+import { formatPrice } from "@/lib/utils";
 
 export function SavedCount() {
   const { items, clear } = useSavedItems();
